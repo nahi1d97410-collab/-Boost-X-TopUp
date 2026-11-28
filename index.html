@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boosting X Top Up</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*{font-family:'Hind Siliguri',sans-serif}.page{display:none}.page.active{display:block}</style>
+</head>
+<body class="bg-[#fff5f5] pb-24 max-w-[480px] mx-auto min-h-screen shadow-xl">
+
+<div class="bg-[#e11d48] text-white px-4 pt-4 pb-4 sticky top-0 z-50 rounded-b-[24px]">
+  <div class="flex justify-between items-center">
+    <div class="flex items-center gap-2"><div class="w-10 h-10 bg-white rounded-full flex items-center justify-center font-bold text-[#e11d48]">BX</div><div><p class="text-[12px]">স্বাগতম,</p><h1 class="font-bold">Boosting X Top Up</h1></div></div>
+    <button onclick="showPage('addmoney')" class="bg-white/20 rounded-full px-3 py-1 text-sm font-bold">৳ <span id="balance">0.10</span> +</button>
+  </div>
+  <div class="mt-3 bg-white rounded-full flex items-center px-4 py-2.5"><span>🔍</span><input placeholder="সার্ভিস খুঁজুন..." class="flex-1 outline-none text-black text-sm px-2"></div>
+</div>
+
+<div id="home" class="page active px-3 pt-3">
+  <div class="flex justify-between items-center"><h2 class="font-bold text-lg border-l-4 border-[#e11d48] pl-2">জনপ্রিয় সার্ভিস</h2><button onclick="showPage('services')" class="text-[#e11d48] text-sm font-bold">আরো দেখুন →</button></div>
+  <div id="homeGrid" class="grid grid-cols-3 gap-3 mt-3"></div>
+  <div class="bg-white rounded-2xl p-4 mt-4 shadow text-center"><p class="font-bold">কেন Boosting X Top Up?</p><div class="grid grid-cols-3 gap-2 text-[11px] mt-3"><div>⚡<br>ফাস্ট ডেলিভারি</div><div>🛡️<br>নিরাপদ পেমেন্ট</div><div>🏆<br>সেরা প্রাইস</div></div></div>
+</div>
+
+<div id="services" class="page px-3 pt-3"><h2 class="font-bold text-xl">আমাদের সকল সার্ভিস</h2><div id="serviceGrid2" class="grid grid-cols-3 gap-3 mt-3"></div></div>
+
+<div id="detail" class="page px-3 pt-3">
+  <div class="flex gap-3 items-center"><button onclick="showPage('home')">←</button><h2 class="font-bold text-xl" id="detailTitle">TikTok Coin</h2></div>
+  <div class="bg-white rounded-2xl p-3 shadow mt-3 flex gap-3 items-center"><div class="text-4xl" id="detailIcon">🪙</div><div><h3 class="font-bold" id="detailName">TikTok Coin</h3><p class="text-sm text-gray-600" id="detailDesc">আপনার TikTok একাউন্টে কয়েন রিচার্জ করুন</p></div></div>
+  <div class="bg-white rounded-xl p-3 shadow mt-3 text-sm">
+    <label class="font-bold">TikTok Username / Link / ID</label>
+    <input id="orderLink" placeholder="যেমন: @fahid বা লিংক" class="w-full border rounded-xl px-3 py-2.5 mt-1">
+    <label class="font-bold block mt-3">Password (Coin এর জন্য লাগলে)</label>
+    <input id="orderPass" placeholder="Password (যদি লাগে)" class="w-full border rounded-xl px-3 py-2.5 mt-1">
+  </div>
+  <div class="bg-black text-white text-center py-2 rounded-lg font-bold mt-3">প্যাকেজ নির্বাচন করুন - ব্যালেন্স থেকে কাটবে</div>
+  <div id="packageList" class="space-y-3 mt-3 pb-24"></div>
+  <div class="fixed bottom-[70px] left-1/2 -translate-x-1/2 w-full max-w-[480px] px-3 z-40"><div class="bg-[#1f2937] rounded-2xl p-3 flex justify-between items-center text-white"><div><p class="text-xs" id="bottomPkg">100 COIN</p><p class="font-bold text-xl" id="bottomPrice">৳ 180</p><p class="text-[11px] text-gray-300">ব্যালেন্স: ৳ <span id="bottomBal">0.10</span></p></div><button onclick="placeOrder()" class="bg-[#e11d48] px-6 py-2.5 rounded-full font-bold">ORDER NOW ⚡</button></div></div>
+</div>
+
+<div id="orders" class="page px-3 pt-3"><h2 class="font-bold text-lg">আমার অর্ডার</h2><div id="orderList" class="space-y-4 mt-3"></div></div>
+
+<div id="addmoney" class="page px-0 pt-0">
+  <div class="bg-[#e11d48] text-white px-4 py-3 flex gap-3 items-center"><button onclick="showPage('home')">←</button><h2 class="font-bold text-xl">টাকা যোগ করুন</h2></div>
+  <div class="px-3 pt-3">
+    <div class="bg-gradient-to-r from-[#be123c] to-[#f43f5e] text-white rounded-[24px] p-4 flex justify-between items-center"><div><p class="text-sm">আপনার বর্তমান ব্যালেন্স</p><h1 class="text-4xl font-bold">৳ <span id="balance2">0.10</span></h1></div><div class="text-3xl">👛</div></div>
+    <div class="bg-white rounded-2xl p-4 shadow mt-3">
+      <div class="flex justify-between"><p class="font-bold text-gray-500">টাকার পরিমাণ</p><span class="bg-red-100 text-red-600 text-xs px-2 py-1 rounded font-bold">মিনিমাম ২০ টাকা</span></div>
+      <div class="text-4xl font-bold mt-2">৳ <span id="showAmount">0.00</span></div>
+      <div id="amountGrid" class="grid grid-cols-4 gap-2 mt-4"></div>
+      <p class="font-bold text-gray-500 mt-4">পেমেন্ট মেথড</p>
+      <div class="grid grid-cols-2 gap-3 mt-2">
+        <div onclick="selectPay('EPS')" id="payEPS" class="border-2 border-[#e11d48] rounded-2xl p-3 cursor-pointer"><div class="text-2xl font-black italic">EPS</div><p class="text-[11px]">বিকাশ • নগদ • রকেট • কার্ড</p></div>
+        <div onclick="selectPay('bKash')" id="payBkash" class="border-2 border-transparent rounded-2xl p-3 cursor-pointer"><div class="text-2xl">💗</div><p class="font-bold text-sm">বিকাশ ম্যানুয়াল</p><p class="text-[11px]">01781927116</p></div>
+      </div>
+      <input id="trxId" placeholder="TrxID লিখুন" class="w-full border rounded-xl px-3 py-2.5 mt-3">
+      <input id="userNameInput" placeholder="আপনার নাম / WhatsApp নম্বর" class="w-full border rounded-xl px-3 py-2.5 mt-2">
+      <button onclick="submitDeposit()" class="w-full bg-[#e11d48] text-white py-3 rounded-xl font-bold mt-3">Deposit করুন - <span id="depositBtnAmt">৳0</span></button>
+    </div>
+    <div class="bg-yellow-50 border rounded-xl p-3 mt-3 text-sm"><b>বিকাশ:</b> 01781927116 - Send Money করে TrxID দিন</div>
+    <h3 class="font-bold mt-4">📜 আমার Deposit History</h3><div id="myDepositList" class="space-y-2 mt-2"></div>
+  </div>
+</div>
+
+<div id="refund" class="page px-3 pt-3"><h2 class="font-bold text-2xl text-center">রিফান্ড অনুরোধ</h2><div class="bg-white rounded-2xl p-4 shadow mt-3"><input placeholder="অর্ডার নম্বর..." class="w-full border rounded-xl px-3 py-2.5"><textarea placeholder="সমস্যাটা লিখুন" class="w-full border rounded-xl px-3 py-2.5 mt-2"></textarea><button onclick="sendRefund()" class="w-full bg-[#e11d48] text-white py-3 rounded-xl font-bold mt-2">রিফান্ড অনুরোধ পাঠান</button></div></div>
+
+<div id="profile" class="page px-3 pt-3">
+  <div class="bg-white rounded-2xl p-4 shadow"><p class="text-gray-500 text-sm">বর্তমান ব্যালেন্স</p><h1 class="text-3xl font-bold">৳ <span id="balance3">0.10</span></h1><button onclick="showPage('addmoney')" class="w-full bg-[#e11d48] text-white py-2.5 rounded-full font-bold mt-3">+ টাকা রিচার্জ</button></div>
+  <div class="bg-white rounded-2xl p-4 shadow mt-3 text-sm space-y-2"><p>📞 WhatsApp: 01304372102</p><p>💰 bKash: 01781927116</p><p>🕐 সাপোর্ট: ২৪/৭</p></div>
+  <button onclick="openAdmin()" class="w-full bg-black text-white py-3 rounded-xl font-bold mt-3">🔐 Admin Panel - সবার Deposit + Order দেখুন</button>
+</div>
+
+<div id="admin" class="page px-3 pt-3">
+  <button onclick="showPage('profile')">← ফিরে যান</button><h2 class="font-bold text-xl mt-2">🔐 Admin - Deposit + Order</h2>
+  <div class="grid grid-cols-3 gap-2 mt-3 text-center"><div class="bg-white rounded-xl p-3 shadow"><p class="text-xs">মোট Deposit</p><b id="adminTotalCount">0</b></div><div class="bg-white rounded-xl p-3 shadow"><p class="text-xs">মোট টাকা</p><b id="adminTotalAmt">৳0</b></div><div class="bg-white rounded-xl p-3 shadow"><p class="text-xs">Pending</p><b id="adminPending">0</b></div></div>
+  <h3 class="font-bold mt-4">💰 Deposit রেকর্ড</h3><div id="adminList" class="space-y-3 mt-2"></div>
+  <h3 class="font-bold mt-4">🛍️ Order রেকর্ড</h3><div id="adminOrderList" class="space-y-3 mt-2"></div>
+</div>
+
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t flex justify-around py-2 text-[11px] z-50">
+  <button onclick="showPage('home')" class="flex flex-col items-center"><span class="text-xl">🏠</span>হোম</button>
+  <button onclick="showPage('services')" class="flex flex-col items-center"><span class="text-xl">⊞</span>সার্ভিস</button>
+  <button onclick="showPage('orders')" class="flex flex-col items-center"><span class="text-xl">🛍️</span>অর্ডার</button>
+  <button onclick="showPage('refund')" class="flex flex-col items-center"><span class="text-xl">↩️</span>রিফান্ড</button>
+  <button onclick="showPage('profile')" class="flex flex-col items-center"><span class="text-xl">👤</span>প্রোফাইল</button>
+  <button onclick="showPage('addmoney')" class="flex flex-col items-center"><span class="text-xl">💰</span>Deposit</button>
+</div>
+<a href="https://wa.me/8801304372102" target="_blank" class="fixed bottom-[90px] right-[calc(50%-230px)] z-50 w-14 h-14 bg-[#e11d48] rounded-2xl flex items-center justify-center text-3xl shadow-xl">🎧</a>
+
+<script>
+let balance = parseFloat(localStorage.getItem('bx_balance')||'0.10');
+let selectedPkg={name:'100 Coins',price:180}, selectedAmount=0, payMethod='EPS', currentService={name:'TikTok Coin',icon:'🪙',desc:'TikTok Coin Recharge'};
+let services=[
+ {name:'TikTok Coin',icon:'🪙',desc:'TikTok Coin Recharge',pkgs:[{name:'100 Coins',price:180},{name:'200 Coins',price:360},{name:'260 Coins',price:468},{name:'300 Coins',price:540},{name:'350 Coins',price:630},{name:'400 Coins',price:720},{name:'500 Coins',price:900}]},
+ {name:'TikTok Promote',icon:'🎵',desc:'TikTok Promote - Views বাড়ান',pkgs:[{name:'1K Views',price:50},{name:'2.5K Views',price:100},{name:'5K Views',price:180},{name:'10K Views',price:320}]},
+ {name:'TikTok View',icon:'👁️',desc:'TikTok Video View',pkgs:[{name:'1K View',price:30},{name:'5K View',price:120},{name:'10K View',price:220}]},
+ {name:'TikTok Like',icon:'❤️',desc:'TikTok Like',pkgs:[{name:'100 Like',price:40},{name:'500 Like',price:150},{name:'1K Like',price:280}]},
+ {name:'Facebook Follow',icon:'📘',desc:'Facebook Follow',pkgs:[{name:'100 Follow',price:60},{name:'500 Follow',price:250},{name:'1K Follow',price:450}]},
+ {name:'Facebook Reaction',icon:'👍',desc:'Facebook Reaction',pkgs:[{name:'100 Reaction',price:40},{name:'500 Reaction',price:160}]},
+ {name:'Video View',icon:'🎬',desc:'Video / Reels View',pkgs:[{name:'1K View',price:35},{name:'5K View',price:140}]},
+ {name:'Facebook Star',icon:'⭐',desc:'Facebook Star Gift',pkgs:[{name:'100 Star',price:120},{name:'500 Star',price:550}]},
+ {name:'Group Member',icon:'👨‍👩‍👧',desc:'Group Member',pkgs:[{name:'100 Member',price:80},{name:'500 Member',price:350}]},
+];
+let orders = JSON.parse(localStorage.getItem('bx_orders')||'[{"id":"BX-60967","title":"TikTok Coin","sub":"100 COIN","price":180,"status":"PENDING","date":"28 Nov"}]');
+let amounts=[20,50,100,200,350,500,800,1000,1500,2000,3500,5000];
+function getDeposits(){ try{return JSON.parse(localStorage.getItem('bx_deposits')||'[]')}catch(e){return[]} }
+function saveDeposits(l){ localStorage.setItem('bx_deposits',JSON.stringify(l)); }
+function updateBalanceUI(){ ['balance','balance2','balance3','bottomBal'].forEach(id=>{let el=document.getElementById(id); if(el) el.innerText=balance.toFixed(2)}); }
+function renderHome(){
+  document.getElementById('homeGrid').innerHTML=services.map((s,i)=>`<div onclick="openService(${i})" class="bg-gradient-to-b from-[#3b0a1a] to-[#e11d48] rounded-2xl p-3 text-white text-center shadow"><div class="text-4xl">${s.icon}</div><p class="text-[12px] font-bold mt-2">${s.name}</p></div>`).join('');
+  document.getElementById('serviceGrid2').innerHTML=services.map((s,i)=>`<div onclick="openService(${i})" class="bg-white rounded-2xl p-3 shadow text-center"><div class="text-4xl">${s.icon}</div><p class="text-xs font-bold mt-2">${s.name}</p></div>`).join('');
+}
+function openService(i){ currentService=services[i]; selectedPkg=currentService.pkgs[0]; document.getElementById('detailTitle').innerText=currentService.name; document.getElementById('detailName').innerText=currentService.name; document.getElementById('detailDesc').innerText=currentService.desc; document.getElementById('detailIcon').innerText=currentService.icon; renderPackages(); showPage('detail'); }
+function renderPackages(){ document.getElementById('packageList').innerHTML=currentService.pkgs.map((p,i)=>`<div onclick="selectPkg(${i})" class="bg-white rounded-2xl p-3 shadow flex justify-between items-center border-2 ${selectedPkg.name==p.name?'border-[#e11d48]':'border-transparent'}"><div><p class="font-bold">${p.name}</p><p class="text-xs text-gray-500">${currentService.name}</p></div><p class="font-bold text-lg">৳${p.price}</p></div>`).join(''); document.getElementById('bottomPkg').innerText=selectedPkg.name.toUpperCase(); document.getElementById('bottomPrice').innerText='৳ '+selectedPkg.price; updateBalanceUI(); }
+function selectPkg(i){ selectedPkg=currentService.pkgs[i]; renderPackages(); }
+function renderOrders(){ document.getElementById('orderList').innerHTML=orders.map(o=>`<div class="bg-white rounded-[24px] p-3 shadow border-l-4 border-yellow-400"><div class="flex justify-between text-xs"><b>#${o.id}</b><span>${o.date||''}</span></div><div class="flex justify-between mt-2"><div><p class="font-bold">${o.title}</p><span class="bg-red-50 text-red-600 text-[10px] px-2 py-0.5 rounded-full font-bold">${o.sub}</span></div><div class="text-right"><p class="font-bold">৳ ${o.price}</p><span class="text-[11px] px-2 py-0.5 rounded-full bg-yellow-50 text-yellow-700 font-bold">${o.status}</span></div></div></div>`).join(''); }
+function renderAmounts(){ document.getElementById('amountGrid').innerHTML=amounts.map(a=>`<button onclick="setAmount(${a})" class="bg-gray-100 rounded-lg py-2.5 font-bold">${a}</button>`).join(''); }
+function renderDeposits(){
+  let list=getDeposits();
+  document.getElementById('myDepositList').innerHTML=list.length?list.map(d=>`<div class="bg-white rounded-xl p-3 shadow flex justify-between"><div><b>৳${d.amount} - ${d.method}</b><p class="text-xs text-gray-500">TrxID: ${d.trx} | ${d.name}</p></div><span class="text-xs font-bold ${d.status=='APPROVED'?'text-green-600':'text-yellow-600'}">${d.status}</span></div>`).join(''):'<p class="text-sm text-gray-500 bg-white p-3 rounded-xl">এখনো কোনো Deposit নাই</p>';
+}
+function renderAdmin(){
+  let list=getDeposits();
+  document.getElementById('adminTotalCount').innerText=list.length;
+  document.getElementById('adminTotalAmt').innerText='৳'+list.reduce((s,d)=>s+d.amount,0);
+  document.getElementById('adminPending').innerText=list.filter(d=>d.status=='PENDING').length;
+  document.getElementById('adminList').innerHTML=list.length?list.map((d,i)=>`<div class="bg-white rounded-xl p-3 shadow"><div class="flex justify-between"><b>${d.name} - ৳${d.amount}</b><span class="text-xs font-bold ${d.status=='APPROVED'?'text-green-600':'text-yellow-600'}">${d.status}</span></div><p class="text-xs text-gray-500">${d.method} | TrxID: ${d.trx} | ${d.date}</p>${d.status=='PENDING'?`<button onclick="approveDeposit(${i})" class="w-full bg-green-500 text-white py-2 rounded-lg font-bold mt-2">✅ Approve - ব্যালেন্সে যোগ করো</button>`:''}</div>`).join(''):'<p class="text-sm">কোনো Deposit নাই</p>';
+  document.getElementById('adminOrderList').innerHTML=orders.map(o=>`<div class="bg-white rounded-xl p-3 shadow flex justify-between"><div><b>${o.title} - ${o.sub}</b><p class="text-xs text-gray-500">#${o.id} | ${o.status}</p></div><b>৳${o.price}</b></div>`).join('');
+}
+function showPage(id){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo(0,0); }
+function setAmount(a){ selectedAmount=a; document.getElementById('showAmount').innerText=a+'.00'; document.getElementById('depositBtnAmt').innerText='৳'+a; }
+function selectPay(m){ payMethod=m; document.getElementById('payEPS').style.borderColor=m=='EPS'?'#e11d48':'transparent'; document.getElementById('payBkash').style.borderColor=m=='bKash'?'#e11d48':'transparent'; }
+
+function placeOrder(){
+  let link=document.getElementById('orderLink').value.trim();
+  if(!link){ alert('Username / Link দিন'); return; }
+  if(balance < selectedPkg.price){
+    alert('ব্যালেন্স কম! ব্যালেন্স ৳'+balance.toFixed(2)+' | লাগবে ৳'+selectedPkg.price+'\nআগে Deposit করো');
+    showPage('addmoney'); return;
+  }
+  balance -= selectedPkg.price;
+  localStorage.setItem('bx_balance', balance);
+  let newOrder={id:'BX-'+Math.floor(60000+Math.random()*9999), title:currentService.name, sub:selectedPkg.name.toUpperCase(), price:selectedPkg.price, status:'PENDING', date:new Date().toLocaleString('bn-BD')};
+  orders.unshift(newOrder); localStorage.setItem('bx_orders', JSON.stringify(orders));
+  updateBalanceUI(); renderOrders();
+  let msg=`নতুন অর্ডার - Boosting X%0A%0A📦 ${currentService.name}%0A📦 প্যাকেজ: ${selectedPkg.name}%0A💰 দাম: ৳${selectedPkg.price}%0A🔗 লিংক: ${link}%0A🆔 Order: #${newOrder.id}`;
+  window.open('https://wa.me/8801304372102?text='+msg,'_blank');
+  alert('✅ অর্ডার হয়ে গেছে! ৳'+selectedPkg.price+' ব্যালেন্স থেকে কাটা হইছে। নতুন ব্যালেন্স ৳'+balance.toFixed(2));
+  showPage('orders');
+}
+
+function submitDeposit(){
+  let trx=document.getElementById('trxId').value.trim();
+  let name=document.getElementById('userNameInput').value.trim()||'Guest';
+  if(selectedAmount<20){ alert('মিনিমাম ২০ টাকা'); return; }
+  if(payMethod=='bKash' && !trx){ alert('TrxID দিন'); return; }
+  let list=getDeposits();
+  list.unshift({amount:selectedAmount, method:payMethod, trx:trx||'EPS-'+Date.now(), name:name, status:'PENDING', date:new Date().toLocaleString('bn-BD')});
+  saveDeposits(list); renderDeposits(); renderAdmin();
+  let msg=`💰 নতুন Deposit%0A%0A👤 নাম: ${name}%0A💰 টাকা: ৳${selectedAmount}%0A💳 মেথড: ${payMethod}%0A🧾 TrxID: ${trx||'EPS'}`;
+  window.open('https://wa.me/8801304372102?text='+msg,'_blank');
+  alert('Deposit অনুরোধ পাঠানো হয়েছে! Admin Approve করলেই ব্যালেন্সে যোগ হবে।');
+}
+function approveDeposit(i){
+  let list=getDeposits();
+  if(list[i].status=='APPROVED') return;
+  list[i].status='APPROVED'; saveDeposits(list);
+  balance += list[i].amount; localStorage.setItem('bx_balance', balance);
+  updateBalanceUI(); renderDeposits(); renderAdmin();
+  alert('✅ Approved! ৳'+list[i].amount+' ব্যালেন্সে যোগ হইছে। এখন কাস্টমার Coin / Promote / সবকিছু কিনতে পারবে।');
+}
+function openAdmin(){ let p=prompt('Admin Password দিন:'); if(p=='01781927116'){ renderAdmin(); showPage('admin'); } else if(p!==null){ alert('ভুল পাসওয়ার্ড'); } }
+function sendRefund(){ let msg=`রিফান্ড অনুরোধ - Boosting X`; window.open('https://wa.me/8801304372102?text='+msg,'_blank'); alert('রিফান্ড অনুরোধ পাঠানো হয়েছে!'); }
+renderHome(); renderPackages(); renderOrders(); renderAmounts(); renderDeposits(); updateBalanceUI();
+</script>
+</body>
+</html>
